@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klipper King | Owner Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <h1>KLIPPER <span>KING</span></h1>
+        <p>OWNER CONTROL CENTER</p>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <div>
+                <p class="eyebrow">BUSINESS MANAGEMENT</p>
+                <h2>WELCOME BACK, KING.</h2>
+                <p>Manage your shop. Track your orders. Rule your business.</p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SUMMARY -->
+        <section class="admin-stats">
+
+            <div class="stat-card">
+                <p>TOTAL ORDERS</p>
+                <h3 id="total-orders">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>PENDING ORDERS</p>
+                <h3 id="pending-orders">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>TOTAL REVENUE</p>
+                <h3 id="total-revenue">KSh 0</h3>
+            </div>
+
+        </section>
+
+        <!-- ORDER MANAGEMENT -->
+        <section class="admin-orders">
+            <h2>ORDER MANAGEMENT</h2>
+
+            <div id="admin-orders-container">
+                <p>No orders available yet.</p>
+            </div>
+        </section>
+
+<!-- EMPLOYEE MANAGEMENT -->
+<section class="employee-management">
+
+    <h2>EMPLOYEE MANAGEMENT</h2>
+    <p class="employee-description">
+        Build and manage your team.
+    </p>
+
+    <form id="employee-form">
+
+        <label for="employee-name">Employee Name</label>
+        <input
+            type="text"
+            id="employee-name"
+            placeholder="Enter employee name"
+            required
+        >
+
+        <label for="employee-phone">Phone Number</label>
+        <input
+            type="tel"
+            id="employee-phone"
+            placeholder="07XXXXXXXX"
+            required
+        >
+
+        <label for="employee-role">Position</label>
+        <select id="employee-role" required>
+            <option value="">Choose position</option>
+            <option value="Senior Barber">Senior Barber</option>
+            <option value="Barber">Barber</option>
+            <option value="Stylist">Stylist</option>
+            <option value="Receptionist">Receptionist</option>
+        </select>
+
+        <button type="submit">ADD EMPLOYEE</button>
+
+    </form>
+
+    <div id="employees-container">
+        <p>No employees added yet.</p>
+    </div>
+
+</section>
+
+<!-- INVENTORY MANAGEMENT -->
+<section class="inventory-management">
+
+    <h2>INVENTORY CONTROL</h2>
+    <p class="inventory-description">
+        Monitor your merchandise and manage available stock.
+    </p>
+
+    <div id="inventory-container">
+        <p>Loading inventory...</p>
+    </div>
+
+</section>
+
+
+
+    </main>
+
+    <script src="./admin.js"></script>
+
+</body>
+</html>
