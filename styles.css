@@ -117,7 +117,7 @@ span {
             rgba(0,0,0,0.55),
             rgba(0,0,0,0.2)
         ),
-        url("images/barber-hero.jpg");
+        url("images/barber-hero.webp.avif");
 
     background-size: cover;
     background-position: center;
@@ -1553,5 +1553,192 @@ select:focus-visible {
     .cart-toggle {
         padding: 9px;
         font-size: 10px;
+    }
+}
+/* MOBILE STICKY NAVBAR FIX */
+@media (max-width: 768px) {
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 900;
+    }
+}
+/* TRUST STRIP */
+.trust-strip {
+    background: linear-gradient(90deg, #151515, #242018, #151515);
+    border-top: 1px solid rgba(214, 173, 69, 0.35);
+    border-bottom: 1px solid rgba(214, 173, 69, 0.35);
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.trust-strip p {
+    color: #f0ce78;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+}
+
+.trust-strip span {
+    color: #a7a7a7;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+@media (max-width: 600px) {
+    .trust-strip p {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .trust-strip span {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+html {
+    scroll-behavior: smooth;
+}
+/* PREMIUM SERVICE CARD UPGRADE */
+
+.service-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #202020, #111111);
+    border: 1px solid rgba(214, 173, 69, 0.2);
+    border-radius: 12px;
+    padding: 30px;
+    transition: transform 0.35s ease, border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 30px rgba(214, 173, 69, 0.12);
+}
+
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.service-card h3 {
+    font-size: 21px;
+    letter-spacing: 0.5px;
+}
+
+.service-card h4 {
+    font-size: 19px;
+    margin-top: 15px;
+}
+/* SCROLL REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* BUTTON INTERACTIONS */
+
+button,
+.btn-primary,
+.btn-secondary {
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(214, 173, 69, 0.2);
+}
+
+button:active,
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* =====================================
+   PERFUME REFILLS SECTION
+===================================== */
+
+.perfume-section {
+    padding: 90px 8%;
+    background: linear-gradient(135deg, #101010, #1c1810, #101010);
+    text-align: center;
+}
+
+.perfume-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 850px;
+    margin: 45px auto 0;
+}
+
+.perfume-card {
+    background: #171717;
+    border: 1px solid #d6ad45;
+    border-radius: 14px;
+    padding: 40px 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfume-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(214, 173, 69, 0.18);
+}
+
+.perfume-icon {
+    font-size: 42px;
+    color: #d6ad45;
+    margin-bottom: 15px;
+}
+
+.perfume-card h3 {
+    color: #f0ce78;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.perfume-card p {
+    color: #a5a5a5;
+    margin-bottom: 20px;
+}
+
+.perfume-card h4 {
+    color: #d6ad45;
+    font-size: 25px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .perfume-container {
+        grid-template-columns: 1fr;
+    }
+
+    .perfume-section {
+        padding: 65px 6%;
     }
 }

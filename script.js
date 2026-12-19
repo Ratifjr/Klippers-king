@@ -8,12 +8,34 @@
    1. SHARED DATA + SAFE STORAGE
 ========================================= */
 
+
 const services = [
-    { name: "Classic Haircut", price: 500, description: "A clean and classic finish." },
-    { name: "Skin Fade", price: 700, description: "A sharp, modern fade." },
-    { name: "Beard Trim", price: 300, description: "Professional beard shaping." },
-    { name: "Haircut & Beard", price: 900, description: "The complete grooming experience." }
+
+    // HAIRCUTS
+    { name: "Adult Haircut", price: 100, description: "Professional adult haircut." },
+    { name: "Kids' Style", price: 100, description: "Fresh styles for kids." },
+    { name: "Kids' Back-to-School", price: 50, description: "School-ready haircut." },
+
+    // HAIR DYE
+    { name: "Black Hair Dye (1 Sachet)", price: 150, description: "Black hair colouring." },
+    { name: "Brown Hair Dye", price: 500, description: "Brown hair colouring." },
+    { name: "Colour Hair Dye", price: 1000, description: "Professional colour application." },
+
+    // DREADLOCKS
+    { name: "Dreadlocks Wash", price: 100, description: "Dreadlock washing service." },
+    { name: "Dreadlocks Conditioning", price: 300, description: "Deep conditioning treatment." },
+    { name: "Dreadlocks Treatment", price: 300, description: "Dreadlock care treatment." },
+
+    { name: "Dreadlocks Retouch - Wax", price: 700, description: "Wax retouch." },
+    { name: "Dreadlocks Retouch - Interlocking", price: 1000, description: "Interlocking retouch." },
+    { name: "Dreadlocks Retouch - Crochet", price: 1500, description: "Crochet retouch." },
+
+    { name: "Dreadlocks Installation - Wax", price: 1500, description: "Wax installation." },
+    { name: "Dreadlocks Installation - Interlocking", price: 2500, description: "Interlocking installation." },
+    { name: "Dreadlocks Installation - Instant Crochet", price: 3500, description: "Instant crochet installation." },
+
 ];
+
 
 const products = [
     { id: 1, name: "King's Hair Pomade", price: 850, stock: 10 },
@@ -547,3 +569,27 @@ if (document.readyState === "loading") {
 } else {
     initialiseKlipperKing();
 }
+// SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+    '.section-heading, .service-card, .product-card, .trust-strip'
+);
+
+revealElements.forEach(element => {
+    element.classList.add('reveal');
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});

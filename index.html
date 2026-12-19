@@ -24,28 +24,19 @@
             <h1>KLIPPER <span>KING</span></h1>
         </a>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#booking">Bookings</a>
-            <a href="#shop">Shop</a>
-            <a href="#contact">Contact</a>
-        </nav>
+      <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#perfume">Perfume Refills</a>
+    <a href="#booking">Bookings</a>
+    <a href="#contact">Contact</a>
+</nav>
 
         <div class="nav-actions">
 
             <a href="#booking" class="nav-button">
                 BOOK NOW
             </a>
-
-            <button
-                class="cart-toggle"
-                type="button"
-                onclick="openCart()"
-            >
-                CART <span id="cart-count">0</span>
-            </button>
-
         </div>
 
     </header>
@@ -79,26 +70,47 @@
             </div>
 
         </section>
+        
 
+        <!-- TRUST STRIP -->
+        <section class="trust-strip">
 
-        <!-- SERVICES SECTION -->
-        <section id="services" class="services-section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">PRECISION. STYLE. EXCELLENCE.</p>
-
-                <h2>OUR SERVICES</h2>
-
-                <p>
-                    Every detail matters. Discover our grooming services.
-                </p>
-
+            <div class="trust-item">
+                <span class="trust-icon">😂</span>
+                <h3>That haircut isn't going to fix itself.</h3>
+                <p>We know. That's why we're here.</p>
             </div>
 
-            <div id="services-container"></div>
+            <div class="trust-item">
+                <span class="trust-icon">✂</span>
+                <h3>Book your chair. Beat the queue.</h3>
+                <p>Your next fresh look is a few clicks away.</p>
+            </div>
+
+            <div class="trust-item">
+                <span class="trust-icon">👑</span>
+                <h3>Come in rough. Leave fresh.</h3>
+                <p>Good cuts. Good people. Good vibes.</p>
+            </div>
 
         </section>
+
+        <!-- SERVICES SECTION -->
+<section id="services" class="services-section">
+    <div class="section-heading">
+        <span class="section-tag">WHAT WE OFFER</span>
+        <h2>OUR SERVICES</h2>
+        <p>Precision cuts. Fresh styles. No compromises.</p>
+    </div>
+
+    <div id="services-container" class="services-container">
+        <!-- Services are loaded by script.js -->
+    </div>
+
+    <div class="services-cta">
+        <a href="#booking" class="btn-primary">BOOK YOUR APPOINTMENT</a>
+    </div>
+</section>
 
 
         <!-- BOOKING SECTION -->
@@ -120,6 +132,36 @@
                 </p>
 
             </div>
+
+<!-- PERFUME REFILLS SECTION -->
+<section id="perfume" class="perfume-section">
+
+    <div class="section-heading">
+        <span class="section-tag">YOUR SIGNATURE SCENT</span>
+        <h2>PERFUME REFILLS</h2>
+        <p>Smell good. Stay unforgettable.</p>
+    </div>
+
+    <div class="perfume-container">
+
+        <div class="perfume-card">
+            <div class="perfume-icon">♛</div>
+            <h3>3ML REFILL</h3>
+            <p>Small size. Big impression.</p>
+            <h4>KSh 100</h4>
+        </div>
+
+        <div class="perfume-card">
+            <div class="perfume-icon">♛</div>
+            <h3>6ML REFILL</h3>
+            <p>More of your favourite fragrance.</p>
+            <h4>KSh 200</h4>
+        </div>
+
+    </div>
+
+</section>
+
 
 
             <div id="booking-container">
@@ -196,26 +238,7 @@
         </section>
 
 
-        <!-- SHOP SECTION -->
-        <section id="shop" class="shop-section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">
-                    WEAR THE CROWN
-                </p>
-
-                <h2>THE KING'S COLLECTION</h2>
-
-                <p>
-                    Explore exclusive Klipper King merchandise.
-                </p>
-
-            </div>
-
-            <div id="products-container"></div>
-
-        </section>
+    
 
 
         <!-- CONTACT SECTION -->
@@ -234,148 +257,6 @@
             <div id="location-container"></div>
 
         </section>
-
-
-        <!-- SHOPPING CART OVERLAY -->
-        <div
-            id="cart-overlay"
-            onclick="closeCart()"
-        ></div>
-
-
-        <!-- SHOPPING CART PANEL -->
-        <aside id="cart-panel">
-
-            <div class="cart-header">
-
-                <h2>YOUR CART</h2>
-
-                <button
-                    type="button"
-                    onclick="closeCart()"
-                    class="cart-close"
-                >
-                    &times;
-                </button>
-
-            </div>
-
-
-            <div id="cart-items">
-
-                <p>Your cart is currently empty.</p>
-
-            </div>
-
-
-            <div class="cart-footer">
-
-                <div class="cart-total">
-
-                    <span>TOTAL</span>
-
-                    <strong id="cart-total">
-                        KSh 0
-                    </strong>
-
-                </div>
-
-                <button
-                    type="button"
-                    id="checkout-button"
-                >
-                    PROCEED TO CHECKOUT
-                </button>
-
-            </div>
-
-
-            <!-- CHECKOUT FORM -->
-            <div
-                id="checkout-section"
-                class="checkout-section"
-            >
-
-                <h2>COMPLETE YOUR ORDER</h2>
-
-                <form id="checkout-form">
-
-                    <label for="order-name">
-                        Your Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="order-name"
-                        placeholder="Enter your full name"
-                        required
-                    >
-
-
-                    <label for="order-phone">
-                        Phone Number
-                    </label>
-
-                    <input
-                        type="tel"
-                        id="order-phone"
-                        placeholder="07XXXXXXXX"
-                        required
-                    >
-
-
-                    <label for="order-method">
-                        Order Method
-                    </label>
-
-                    <select id="order-method" required>
-
-                        <option value="">
-                            Choose an option
-                        </option>
-
-                        <option value="Collection">
-                            Collect from shop
-                        </option>
-
-                        <option value="Delivery">
-                            Delivery
-                        </option>
-
-                    </select>
-
-
-                    <div id="delivery-address-section">
-
-                        <label for="delivery-address">
-                            Delivery Location
-                        </label>
-
-                        <input
-                            type="text"
-                            id="delivery-address"
-                            placeholder="Enter your delivery location"
-                        >
-
-                    </div>
-
-
-                    <button type="submit">
-                        PLACE ORDER
-                    </button>
-
-                    <button
-                        type="button"
-                        id="back-to-cart"
-                    >
-                        BACK TO CART
-                    </button>
-
-                </form>
-
-            </div>
-
-        </aside>
 
     </main>
 
