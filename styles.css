@@ -10,7 +10,7 @@
     --gold: #d6ad45;
     --gold-light: #f0ce78;
     --white: #ffffff;
-    --grey: #6e0707;
+    --grey: #a7a7a7;
 }
 
 /* Remove default browser spacing */
@@ -962,4 +962,596 @@ body.cart-open {
 .stock-low {
     color: #ff6b6b !important;
     font-weight: bold;
+}
+
+/* =========================================
+   KLIPPER KING — PREMIUM DESIGN UPGRADE
+========================================= */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Better global typography */
+body {
+    background: #0b0b0b;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--gold);
+    color: #000;
+}
+
+/* PREMIUM NAVIGATION */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(11, 11, 11, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 18px 7%;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.navbar h1 {
+    font-size: 27px;
+    letter-spacing: 3px;
+}
+
+.navbar nav a {
+    color: #c4c4c4;
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 680px;
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.65),
+        transparent 60%
+    );
+    z-index: -1;
+}
+
+.hero h2 {
+    text-transform: uppercase;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content > p:not(.eyebrow) {
+    color: #dedede;
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+.primary-button,
+.nav-button,
+#booking-form button,
+.product-card button,
+#checkout-button {
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.primary-button:hover,
+.nav-button:hover,
+#booking-form button:hover,
+.product-card button:hover,
+#checkout-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(214, 173, 69, 0.2);
+}
+
+/* SECTION HEADINGS */
+section:not(.hero) h2 {
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+section:not(.hero) h2 span {
+    color: var(--gold);
+}
+
+/* SERVICES AND PRODUCT CARDS */
+#services-container,
+#products-container {
+    gap: 25px;
+}
+
+.service-card,
+.product-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #202020, #121212);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 28px;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.service-card:hover,
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.service-card h3,
+.product-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.service-card p,
+.product-card p {
+    color: #bcbcbc;
+    line-height: 1.8;
+}
+
+.service-card h4 {
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+/* BOOKING SECTION */
+#booking {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(214, 173, 69, 0.08),
+            transparent 35%
+        ),
+        #111;
+}
+
+.booking-heading {
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.booking-heading h2 {
+    font-size: clamp(32px, 5vw, 52px);
+}
+
+.booking-heading > p:not(.eyebrow) {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+#booking-container {
+    max-width: 760px;
+    background: linear-gradient(145deg, #1d1d1d, #111);
+    border: 1px solid #353535;
+    border-radius: 12px;
+    padding: 35px;
+}
+
+#booking-form {
+    max-width: none;
+    gap: 15px;
+}
+
+#booking-form label {
+    color: #ddd;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+#booking-form input,
+#booking-form select {
+    min-height: 50px;
+    border: 1px solid #3b3b3b;
+    background: #101010;
+    border-radius: 6px;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+#booking-form input:focus,
+#booking-form select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(214, 173, 69, 0.1);
+}
+
+#booking-form button {
+    min-height: 52px;
+    margin-top: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* CONTACT SECTION */
+#location-container {
+    background: linear-gradient(145deg, #1d1d1d, #111);
+    border: 1px solid #353535;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    color: #ddd;
+    line-height: 1.9;
+}
+
+/* CART POLISH */
+#cart-panel {
+    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.cart-item {
+    transition: border-color 0.25s ease;
+}
+
+.cart-item:hover {
+    border-color: var(--gold);
+}
+
+#checkout-form input:focus,
+#checkout-form select:focus {
+    box-shadow: 0 0 0 3px rgba(214, 173, 69, 0.1);
+}
+
+/* ADMIN DASHBOARD POLISH */
+.stat-card,
+.admin-orders,
+.employee-management,
+.inventory-management {
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+footer {
+    padding: 55px 20px;
+    background: #050505;
+}
+
+footer h2 {
+    font-size: 25px;
+}
+
+/* ACCESSIBILITY */
+button,
+a,
+input,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* MOBILE EXPERIENCE */
+@media (max-width: 768px) {
+    .navbar {
+        position: relative;
+        padding: 18px 5%;
+    }
+
+    .navbar nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding-bottom: 8px;
+    }
+
+    .navbar nav a {
+        white-space: nowrap;
+    }
+
+    .hero {
+        min-height: 540px;
+        background-position: center;
+    }
+
+    .hero h2 {
+        font-size: clamp(42px, 12vw, 65px);
+    }
+
+    #booking-container {
+        padding: 23px;
+    }
+
+    .service-card,
+    .product-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    section:not(.hero) {
+        padding: 55px 5%;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 55px 6%;
+    }
+
+    .booking-heading h2 {
+        font-size: 32px;
+    }
+
+    #booking-container {
+        padding: 18px;
+    }
+
+    .cart-toggle {
+        font-size: 11px;
+    }
+}
+
+/* RESPECT REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   KLIPPER KING — NAVBAR V2
+========================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    width: 100%;
+    min-height: 82px;
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: rgba(8, 8, 8, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(214, 173, 69, 0.25);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* BRAND */
+.navbar h1 {
+    color: #fff;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+.navbar h1 span {
+    color: var(--gold);
+}
+
+/* NAVIGATION LINKS */
+.navbar nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    position: relative;
+    color: #c7c7c7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--gold-light);
+}
+
+.navbar nav a:hover::after {
+    width: 100%;
+}
+
+/* BOOK NOW BUTTON */
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+
+    background: var(--gold);
+    color: #080808;
+
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+
+    transition: all 0.3s ease;
+}
+
+.nav-button:hover {
+    background: transparent;
+    color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(214, 173, 69, 0.15);
+}
+
+/* CART BUTTON */
+.cart-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: transparent;
+    color: #fff;
+
+    border: 1px solid #444;
+    border-radius: 2px;
+
+    padding: 12px 16px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.cart-toggle:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+#cart-count {
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 3px 7px;
+    border-radius: 50%;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .navbar {
+        gap: 15px;
+        padding: 16px 4%;
+    }
+
+    .navbar nav {
+        gap: 17px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .navbar h1 {
+        font-size: 21px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .navbar {
+        position: relative;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 16px 5%;
+        gap: 15px;
+    }
+
+    .navbar h1 {
+        font-size: 21px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 25px;
+        padding: 12px 0 8px;
+        scrollbar-width: none;
+    }
+
+    .navbar nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar nav a {
+        flex-shrink: 0;
+        font-size: 10px;
+    }
+
+    .navbar nav a::after {
+        bottom: -5px;
+    }
+
+    .nav-button {
+        margin-left: auto;
+        padding: 11px 14px;
+        font-size: 10px;
+    }
+
+    .cart-toggle {
+        padding: 10px 12px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+    .navbar h1 {
+        font-size: 18px;
+    }
+
+    .nav-button {
+        padding: 9px 10px;
+    }
+
+    .cart-toggle {
+        padding: 9px;
+        font-size: 10px;
+    }
 }
