@@ -43,67 +43,40 @@ span {
     color: var(--gold);
 }
 
-/* =================================
-   NAVIGATION BAR
-================================= */
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    padding: 22px 7%;
+    padding: 25px 6%;
 
-    background-color: var(--black);
-    border-bottom: 1px solid #292929;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("images/barber-bg.jpg.avif");
+
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid rgba(214, 173, 69, 0.4);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.navbar h1 {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.navbar nav {
-    display: flex;
-    gap: 30px;
-}
-
-.navbar nav a {
-    color: var(--grey);
-    font-size: 13px;
-    font-weight: bold;
-    text-transform: uppercase;
-    transition: 0.3s;
-}
-
-.navbar nav a:hover {
-    color: var(--gold);
-}
-
-.nav-button {
-    background-color: var(--gold);
-    color: var(--black);
-
-    padding: 11px 20px;
-
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 1px;
-
-    transition: 0.3s;
-}
-
-.nav-button:hover {
-    background-color: var(--gold-light);
-}
 
 /* =================================
    HERO SECTION
 ================================= */
 
+
 .hero {
-    min-height: 600px;
+    min-height: 650px;
 
     display: flex;
     align-items: center;
@@ -113,15 +86,17 @@ span {
     background:
         linear-gradient(
             90deg,
-            rgba(0,0,0,0.95),
-            rgba(0,0,0,0.55),
-            rgba(0,0,0,0.2)
+            rgba(0, 0, 0, 0.78),
+            rgba(0, 0, 0, 0.48),
+            rgba(0, 0, 0, 0.15)
         ),
-        url("images/barber-hero.webp.avif");
+        url("images/barber-bg.jpg.avif");
 
     background-size: cover;
-    background-position: center;
+    background-position: center center;
+    background-repeat: no-repeat;
 }
+
 
 .hero-content {
     max-width: 600px;
@@ -188,14 +163,7 @@ section:not(.hero) h2 {
 /* Services and products containers */
 
 #services-container,
-#products-container {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(220px, 1fr)
-    );
-    gap: 22px;
-}
+
 
 /* Location section */
 
@@ -279,28 +247,19 @@ footer p {
 /* SERVICES AND PRODUCTS */
 
 .service-card,
-.product-card {
-    background: var(--card);
-    border: 1px solid #303030;
-    padding: 25px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
 
-.service-card:hover,
-.product-card:hover {
+
+.service-card:hover {
     border-color: var(--gold);
     transform: translateY(-5px);
 }
 
-.service-card h3,
-.product-card h3 {
+.service-card h3 {
     color: var(--white);
     margin-bottom: 10px;
 }
 
-.service-card p,
-.product-card p {
+.service-card p {
     color: var(--grey);
     margin-bottom: 12px;
 }
@@ -332,8 +291,7 @@ footer p {
     border-radius: 5px;
 }
 
-#booking-form button,
-.product-card button {
+#booking-form button{
     padding: 14px;
     background: var(--gold);
     border: none;
@@ -341,276 +299,6 @@ footer p {
     cursor: pointer;
 }
 
-/* =================================
-   KLIPPER KING - SHOPPING CART
-================================= */
-
-/* CART BUTTON */
-.cart-toggle {
-    background: var(--gold);
-    color: var(--black);
-    border: none;
-    padding: 12px 18px;
-    font-weight: bold;
-    cursor: pointer;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-.cart-toggle:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-}
-
-#cart-count {
-    background: var(--black);
-    color: var(--gold);
-    padding: 3px 7px;
-    border-radius: 50%;
-    margin-left: 5px;
-}
-
-/* DARK OVERLAY */
-#cart-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: 0.3s ease;
-}
-
-#cart-overlay.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* SLIDING CART PANEL */
-#cart-panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: min(420px, 100%);
-    height: 100vh;
-    background: var(--dark);
-    border-left: 1px solid var(--gold);
-    z-index: 1000;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    transform: translateX(100%);
-    transition: transform 0.35s ease;
-}
-
-#cart-panel.open {
-    transform: translateX(0);
-}
-
-/* CART HEADER */
-.cart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #333;
-    padding-bottom: 18px;
-}
-
-.cart-header h2 {
-    color: var(--gold);
-    margin: 0;
-}
-
-.cart-close {
-    background: transparent;
-    color: var(--white);
-    border: none;
-    font-size: 32px;
-    cursor: pointer;
-}
-
-/* CART ITEMS AREA */
-#cart-items {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 0;
-    color: var(--grey);
-}
-
-/* CART FOOTER */
-.cart-footer {
-    border-top: 1px solid #333;
-    padding-top: 20px;
-}
-
-.cart-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    color: var(--white);
-    font-size: 18px;
-}
-
-.cart-total strong {
-    color: var(--gold);
-}
-
-#checkout-button {
-    width: 100%;
-    padding: 15px;
-    background: var(--gold);
-    color: var(--black);
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
-    letter-spacing: 1px;
-}
-
-#checkout-button:hover {
-    background: var(--gold-light);
-}
-
-/* PREVENT BACKGROUND SCROLL */
-body.cart-open {
-    overflow: hidden;
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-    #cart-panel {
-        padding: 20px;
-    }
-
-    .cart-toggle {
-        padding: 10px 12px;
-    }
-}
-
-/* CART PRODUCT ITEMS */
-
-.cart-item {
-    background: var(--card);
-    border: 1px solid #333;
-    padding: 16px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-}
-
-.cart-item-info h3 {
-    color: var(--white);
-    margin-bottom: 6px;
-    font-size: 16px;
-}
-
-.cart-item-info p {
-    color: var(--gold);
-    font-weight: bold;
-}
-
-.cart-item-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 15px;
-    flex-wrap: wrap;
-}
-
-.cart-item-controls button {
-    background: var(--black);
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    padding: 7px 12px;
-    cursor: pointer;
-}
-
-.cart-item-controls button:hover {
-    background: var(--gold);
-    color: var(--black);
-}
-
-.cart-item-controls span {
-    color: var(--white);
-    font-weight: bold;
-}
-
-.cart-item-controls button:last-child {
-    margin-left: auto;
-    font-size: 11px;
-}
-
-/* =================================
-   KLIPPER KING - CHECKOUT DESIGN
-================================= */
-
-.checkout-section {
-    display: none;
-    flex-direction: column;
-    gap: 15px;
-    padding-top: 20px;
-    overflow-y: auto;
-}
-
-.checkout-section.active {
-    display: flex;
-}
-
-.checkout-section h2 {
-    color: var(--gold);
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-#checkout-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-#checkout-form label {
-    color: var(--grey);
-    font-size: 13px;
-    margin-top: 8px;
-}
-
-#checkout-form input,
-#checkout-form select {
-    width: 100%;
-    padding: 13px;
-    background: var(--black);
-    color: var(--white);
-    border: 1px solid #444;
-    border-radius: 5px;
-    outline: none;
-}
-
-#checkout-form input:focus,
-#checkout-form select:focus {
-    border-color: var(--gold);
-}
-
-#checkout-form button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border: none;
-    background: var(--gold);
-    color: var(--black);
-    font-weight: bold;
-    cursor: pointer;
-}
-
-#checkout-form button:hover {
-    background: var(--gold-light);
-}
-
-#checkout-form #back-to-cart {
-    background: transparent;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-}
 
 /* =================================
    KLIPPER KING - OWNER DASHBOARD
@@ -1057,7 +745,6 @@ body {
 .primary-button,
 .nav-button,
 #booking-form button,
-.product-card button,
 #checkout-button {
     border-radius: 3px;
     transition: all 0.3s ease;
@@ -1066,7 +753,6 @@ body {
 .primary-button:hover,
 .nav-button:hover,
 #booking-form button:hover,
-.product-card button:hover,
 #checkout-button:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(214, 173, 69, 0.2);
@@ -1083,13 +769,13 @@ section:not(.hero) h2 span {
 }
 
 /* SERVICES AND PRODUCT CARDS */
-#services-container,
-#products-container {
-    gap: 25px;
+#services-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
 }
 
-.service-card,
-.product-card {
+.service-card {
     position: relative;
     overflow: hidden;
     background: linear-gradient(145deg, #202020, #121212);
@@ -1101,21 +787,18 @@ section:not(.hero) h2 span {
                 box-shadow 0.35s ease;
 }
 
-.service-card:hover,
-.product-card:hover {
+.service-card:hover {
     transform: translateY(-8px);
     border-color: var(--gold);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
-.service-card h3,
-.product-card h3 {
+.service-card h3 {
     font-size: 20px;
     margin-bottom: 12px;
 }
 
-.service-card p,
-.product-card p {
+.service-card p {
     color: #bcbcbc;
     line-height: 1.8;
 }
@@ -1203,23 +886,7 @@ section:not(.hero) h2 span {
     line-height: 1.9;
 }
 
-/* CART POLISH */
-#cart-panel {
-    box-shadow: -15px 0 50px rgba(0, 0, 0, 0.5);
-}
 
-.cart-item {
-    transition: border-color 0.25s ease;
-}
-
-.cart-item:hover {
-    border-color: var(--gold);
-}
-
-#checkout-form input:focus,
-#checkout-form select:focus {
-    box-shadow: 0 0 0 3px rgba(214, 173, 69, 0.1);
-}
 
 /* ADMIN DASHBOARD POLISH */
 .stat-card,
@@ -1291,8 +958,7 @@ select:focus-visible {
         padding: 23px;
     }
 
-    .service-card,
-    .product-card {
+    .service-card {
         padding: 22px;
     }
 }
@@ -1462,15 +1128,6 @@ select:focus-visible {
     color: var(--gold);
 }
 
-#cart-count {
-    background: var(--gold);
-    color: #000;
-    font-size: 10px;
-    font-weight: 900;
-    padding: 3px 7px;
-    border-radius: 50%;
-}
-
 /* TABLET */
 @media (max-width: 1000px) {
     .navbar {
@@ -1550,10 +1207,6 @@ select:focus-visible {
         padding: 9px 10px;
     }
 
-    .cart-toggle {
-        padding: 9px;
-        font-size: 10px;
-    }
 }
 /* MOBILE STICKY NAVBAR FIX */
 @media (max-width: 768px) {
@@ -1741,4 +1394,374 @@ button:active,
     .perfume-section {
         padding: 65px 6%;
     }
+}
+
+/* =================================
+   KLIPPER KING - PREMIUM ADMIN DESIGN
+================================= */
+
+.admin-page {
+    background:
+        radial-gradient(ellipse at top, #292012 0%, #0b0b0b 55%);
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.admin-header {
+    background: #090909;
+    border-bottom: 1px solid rgba(214, 173, 69, 0.4);
+    padding: 28px 8%;
+    text-align: center;
+}
+
+.admin-header h1 {
+    color: #ffffff;
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.admin-header h1 span {
+    color: #d6ad45;
+}
+
+.admin-header p {
+    color: #d6ad45;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.admin-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+.admin-welcome {
+    background: linear-gradient(120deg, #211b10, #151515);
+    border: 1px solid rgba(214, 173, 69, 0.35);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 35px;
+}
+
+.admin-welcome .eyebrow {
+    color: #d6ad45;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.admin-welcome h2 {
+    color: #f0ce78;
+    font-size: clamp(25px, 4vw, 38px);
+    margin-bottom: 12px;
+}
+
+.admin-welcome p:last-child {
+    color: #aaa;
+}
+
+/* DASHBOARD STATISTICS */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 45px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #1d1d1d, #111);
+    border: 1px solid #383024;
+    border-radius: 14px;
+    padding: 30px;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #d6ad45;
+}
+
+.stat-card p {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.stat-card h3 {
+    color: #f0ce78;
+    font-size: 36px;
+}
+
+/* MAIN DASHBOARD SECTIONS */
+
+.admin-orders,
+.employee-management,
+.business-overview {
+    background: #151515;
+    border: 1px solid #30291d;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 35px;
+}
+
+.admin-orders h2,
+.employee-management h2,
+.business-overview h2 {
+    color: #f0ce78;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+/* BOOKING CARDS */
+
+.admin-order-card {
+    background: #202020;
+    border: 1px solid #393126;
+    border-left: 4px solid #d6ad45;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 18px;
+    transition: 0.3s ease;
+}
+
+.admin-order-card:hover {
+    border-color: #d6ad45;
+    transform: translateY(-3px);
+}
+
+.admin-order-card h3 {
+    color: #f0ce78;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.admin-order-card p {
+    color: #c4c4c4;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* DASHBOARD BUTTONS */
+
+.admin-page button {
+    background: #d6ad45;
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.admin-page button:hover {
+    background: #f0ce78;
+    transform: translateY(-2px);
+}
+
+.order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* EMPLOYEE MANAGEMENT */
+
+.employee-description,
+.inventory-description {
+    color: #aaa;
+    margin-bottom: 22px;
+}
+
+.employee-management form {
+    display: grid;
+    gap: 12px;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.employee-management label {
+    color: #d6ad45;
+    font-size: 13px;
+}
+
+.employee-management input,
+.employee-management select {
+    background: #222;
+    border: 1px solid #49402e;
+    border-radius: 6px;
+    color: white;
+    padding: 13px;
+    width: 100%;
+}
+
+.employee-management input:focus,
+.employee-management select:focus {
+    outline: none;
+    border-color: #d6ad45;
+}
+
+.employee-card {
+    background: #202020;
+    border: 1px solid #393126;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.employee-card h3 {
+    color: #f0ce78;
+    margin-bottom: 10px;
+}
+
+.employee-card p {
+    color: #bbb;
+    margin-bottom: 8px;
+}
+
+.employee-card button {
+    margin-top: 12px;
+}
+
+/* BUSINESS OVERVIEW */
+
+.business-overview p {
+    color: #aaa;
+}
+
+/* MOBILE DASHBOARD */
+
+@media (max-width: 700px) {
+
+    .admin-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .admin-welcome {
+        padding: 25px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .stat-card {
+        padding: 23px;
+    }
+
+    .admin-orders,
+    .employee-management,
+    .business-overview {
+        padding: 22px;
+    }
+
+    .order-actions {
+        flex-direction: column;
+    }
+
+    .order-actions button {
+        width: 100%;
+    }
+}
+/* BOOKING STATUS LABELS */
+
+.booking-status {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+    width: fit-content;
+}
+
+.booking-status.pending {
+    background: rgba(214, 173, 69, 0.15);
+    color: #f0ce78;
+    border: 1px solid #d6ad45;
+}
+
+.booking-status.approved {
+    background: rgba(46, 160, 90, 0.15);
+    color: #65d995;
+    border: 1px solid #2e9f5b;
+}
+
+.booking-status.rejected {
+    background: rgba(220, 65, 65, 0.15);
+    color: #ff7777;
+    border: 1px solid #dc4141;
+}
+
+.booking-status.completed {
+    background: rgba(70, 130, 220, 0.15);
+    color: #80b5ff;
+    border: 1px solid #4682dc;
+}
+/* BOOKING SEARCH AND FILTER */
+
+.booking-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.booking-controls input,
+.booking-controls select {
+    background: #202020;
+    border: 1px solid #49402e;
+    border-radius: 7px;
+    color: white;
+    padding: 14px;
+    font-size: 14px;
+}
+
+.booking-controls input {
+    flex: 1;
+}
+
+.booking-controls input:focus,
+.booking-controls select:focus {
+    outline: none;
+    border-color: #d6ad45;
+}
+
+@media (max-width: 600px) {
+    .booking-controls {
+        flex-direction: column;
+    }
+
+    .booking-controls input,
+    .booking-controls select {
+        width: 100%;
+    }
+}
+
+/* =================================
+   KLIPPER KING - FINAL NAVBAR IMAGE FIX
+================================= */
+
+.navbar {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.30),
+            rgba(0, 0, 0, 0.30)
+        ),
+        url("images/barber-nav.webp.avif");
+
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }

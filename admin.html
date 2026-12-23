@@ -25,34 +25,54 @@
             </div>
         </section>
 
-        <!-- DASHBOARD SUMMARY -->
-        <section class="admin-stats">
+       <!-- BOOKING SUMMARY -->
+<section class="admin-stats">
 
-            <div class="stat-card">
-                <p>TOTAL ORDERS</p>
-                <h3 id="total-orders">0</h3>
-            </div>
+    <div class="stat-card">
+        <p>TOTAL BOOKINGS</p>
+        <h3 id="total-bookings">0</h3>
+    </div>
 
-            <div class="stat-card">
-                <p>PENDING ORDERS</p>
-                <h3 id="pending-orders">0</h3>
-            </div>
+    <div class="stat-card">
+        <p>PENDING BOOKINGS</p>
+        <h3 id="pending-bookings">0</h3>
+    </div>
 
-            <div class="stat-card">
-                <p>TOTAL REVENUE</p>
-                <h3 id="total-revenue">KSh 0</h3>
-            </div>
+    <div class="stat-card">
+        <p>COMPLETED BOOKINGS</p>
+        <h3 id="completed-bookings">0</h3>
+    </div>
 
-        </section>
+</section> 
 
-        <!-- ORDER MANAGEMENT -->
-        <section class="admin-orders">
-            <h2>ORDER MANAGEMENT</h2>
+        <!-- BOOKING MANAGEMENT -->
+<section class="admin-orders">
 
-            <div id="admin-orders-container">
-                <p>No orders available yet.</p>
-            </div>
-        </section>
+    <h2>BOOKING MANAGEMENT</h2>
+
+<div class="booking-controls">
+
+    <input
+        type="search"
+        id="booking-search"
+        placeholder="Search customer name or phone..."
+    >
+
+    <select id="booking-filter">
+        <option value="All">All Bookings</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+</div>
+
+<div id="admin-bookings-container">
+        <p>No bookings available yet.</p>
+    </div>
+
+</section>
 
 <!-- EMPLOYEE MANAGEMENT -->
 <section class="employee-management">
@@ -99,16 +119,18 @@
 
 </section>
 
-<!-- INVENTORY MANAGEMENT -->
-<section class="inventory-management">
+<!-- BUSINESS OVERVIEW -->
+<section class="business-overview">
 
-    <h2>INVENTORY CONTROL</h2>
-    <p class="inventory-description">
-        Monitor your merchandise and manage available stock.
+    <h2>BUSINESS OVERVIEW</h2>
+
+    <p>
+        Your business performance and appointment activity
+        will appear here.
     </p>
 
-    <div id="inventory-container">
-        <p>Loading inventory...</p>
+    <div id="business-overview-container">
+        <p>Business overview coming soon.</p>
     </div>
 
 </section>
